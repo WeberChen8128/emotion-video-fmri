@@ -35,4 +35,4 @@ All displayed observations and outcomes are simulated. Empirical data and study 
 | How much variance does a visual feature explain in-sample or in a held-out run? | [Statistical factor effects](scripts/analyze_statistical_feature_effects.py) · [nested encoding](src/emotion_fmri/va_encoding.py) |
 | How are the single-dimension models and paired stability tests defined? | [Single-dimension GLMs](src/emotion_fmri/va_single_emotion.py) · [stability analysis](src/emotion_fmri/va_stability.py) |
 
-The analysis reads precomputed visual features. Code provenance for the frame-level extraction and terms for reusing this project's source still require confirmation. See [data availability](docs/DATA.md) for the scope of this distribution.
+The analysis reads precomputed visual features. Empirical neuroimaging data and study results are held privately; see [data availability](docs/DATA.md) for the scope of this public release.
