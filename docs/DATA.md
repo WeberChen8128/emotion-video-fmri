@@ -12,4 +12,4 @@ The public example generates all predictors, events and BOLD signals from a rand
 
 Set cohort decisions, timing, processing overrides and sensitivity checks in your private configuration. Source-stage manifests generated on a different machine refer to its local files; build new analysis stages under the configured output tree.
 
-Generated run logs, input manifests, HTML reports and caches can contain absolute paths or participant information. Keep them in local output directories. The source archive supplies no code reuse license pending a decision by the rights holders. Third-party software and datasets have their own terms.
+Generated run logs, input manifests, HTML reports and caches can contain absolute paths or participant information. Keep them in local output directories. Code in this repository is distributed under the MIT License; third-party software and external datasets remain subject to their own terms.
