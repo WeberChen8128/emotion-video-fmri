@@ -1,0 +1,28 @@
+# Fictional example counts. Set these from the intended local inputs.
+schema_version: 1
+source_config: config/study.yaml
+output: derivatives/single_emotion
+roi_cache: derivatives/roi_bold_timeseries_cache
+reference_coefficients: derivatives/direct_roi_glm/run_coefficients.tsv
+expected_subjects: 12
+expected_runs: 48
+expected_primary_stability_subjects: 12
+workers: 2
+threads_per_worker: 4
+rois: [amygdala, anterior_cingulate, fusiform, hippocampus, insula, pericalcarine]
+dimensions: [valence, arousal]
+visual_features: [brightness_mean, contrast_rms_mean, motion_mean, flicker_mean]
+inference:
+  seed: 42
+  bootstrap_samples: 10000
+  sign_flip_samples: 100000
+  alpha: 0.05
+  primary_effect_family: 36
+  stability_family: 12
+  # Restore site-specific exclusion lists here for private sensitivity analyses.
+  secondary_exclusions: {}
+interpretation:
+  status: example_configuration
+  inference_scope: subjects_conditional_on_fixed_videos
+  visual_qc: specify_for_local_analysis
+

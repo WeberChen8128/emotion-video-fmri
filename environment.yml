@@ -1,0 +1,16 @@
+name: emotion-video-fmri
+channels:
+  - conda-forge
+dependencies:
+  # Numerical environment for the examples and tests.
+  - python=3.11.15
+  - numpy=2.4.6
+  - pandas=3.0.5
+  - scipy=1.17.1
+  - matplotlib=3.11.1
+  - nibabel=5.4.2
+  - nilearn=0.14.0
+  - pyyaml=6.0.3
+  - scikit-learn=1.8.0
+  - pip
+  - setuptools>=68

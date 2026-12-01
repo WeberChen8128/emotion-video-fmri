@@ -1,0 +1,42 @@
+# Fictional example counts. Set these from the intended local inputs.
+schema_version: 1
+paths:
+  coefficients: derivatives/direct_roi_glm/run_coefficients.tsv
+  checkpoints: derivatives/direct_roi_glm/run_checkpoints
+  events: derivatives/study/events
+  metadata: derivatives/study/metadata/stimulus_metadata.tsv
+  cohort: data/cohort.tsv
+  source_config: config/study.yaml
+  source_script: scripts/analyze_direct_roi_glm_features.py
+  output: derivatives/stability
+rois:
+  - amygdala
+  - anterior_cingulate
+  - fusiform
+  - hippocampus
+  - insula
+  - pericalcarine
+emotion_predictors: [valence, arousal]
+visual_predictors: [brightness_mean, contrast_rms_mean, motion_mean, flicker_mean]
+models: [emotion, joint]
+primary_runs: ['01', '02', '03', '04']
+expected_subjects: 12
+expected_runs: 48
+expected_primary_subjects: 12
+expected_trials_per_run: 20
+expected_duration_seconds: 8.0
+inference:
+  seed: 42
+  bootstrap_samples: 10000
+  sign_flip_samples: 100000
+  alpha: 0.05
+  primary_test: two_sided_subject_t
+  correction: bh_12
+  # Restore site-specific exclusion lists here for private sensitivity analyses.
+  secondary_exclusions: {}
+plot: true
+interpretation:
+  status: example_configuration
+  sampling: subjects_conditional_on_current_fixed_videos
+  visual_qc: specify_for_local_analysis
+

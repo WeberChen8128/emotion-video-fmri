@@ -1,0 +1,25 @@
+name: Scientific checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: emotion-video-fmri
+          environment-file: environment.yml
+          auto-activate-base: false
+          miniforge-version: latest
+      - run: python -m pip install --no-deps --no-build-isolation -e .
+      - run: python -m unittest discover -s tests -v
+      - run: python examples/synthetic/run_demo.py --output outputs/synthetic

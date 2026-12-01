@@ -1,0 +1,87 @@
+# Paths in this config are relative to the parent of config/. Supply private
+# inputs locally; the public synthetic example has its own small input generator.
+schema_version: 1
+paths:
+  bids: data/bids
+  fmriprep: data/fmriprep
+  output: derivatives/study
+  ratings: data/ratings
+  features: data/visual_features.csv
+  metadata: null  # Optional reviewed video_id / valence / arousal TSV replaces raw raters.
+  cohort: data/cohort.tsv
+  rois: data/rois.tsv  # Only for the optional common-mask ROI and trial-target stages.
+dataset:
+  task: emotion
+  space: MNI152NLin2009cAsym
+  resolution: '2'
+  expected_trials: 20  # Fictional example; set from the local acquisition protocol.
+# Each film is one stimulus. Keep its rating count and dispersion as well as its
+# mean; raters do not contribute independent observations to the imaging t test.
+ratings:
+  method: mean
+  min_valid: 10
+  range:
+  - 1
+  - 9
+  exclude_subjects: []
+features:
+  groups:
+    appearance:
+    - brightness_mean
+    - contrast_rms_mean
+    motion:
+    - motion_mean
+    flicker:
+    - flicker_mean
+# Both models retain an unmodulated video regressor. Each run uses the same
+# timing and nuisance columns before and after adding its visual predictors.
+glm:
+  hrf_model: spm
+  drift_model: cosine
+  high_pass: 0.01
+  noise_model: ar1
+  smoothing_fwhm: 5.0
+  slice_time_ref: from_sidecar
+  min_residual_df: 30
+  valence_quadratic: false
+confounds:
+  base:
+  - trans_x
+  - trans_y
+  - trans_z
+  - rot_x
+  - rot_y
+  - rot_z
+  - framewise_displacement
+  - std_dvars
+  acompcor:
+    enabled: true
+    mask: combined
+    n_components: 5
+    use_fmriprep_cosine: true
+  include_outliers: true
+# Outer folds hold out entire runs. Scaling and selection of ridge strength
+# occur within training data, so the held-out run cannot affect either choice.
+encoding:
+  individual_features: true
+  alphas:
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  - 1000.0
+  min_runs: 3
+  target: roi_lsa_beta_percent_signal
+inference:
+  fdr_alpha: 0.05
+  min_subjects: 3
+  bootstrap_samples: 2000
+  seed: 42
+
+# Map an individual BIDS label to an alternate fMRIPrep root only after QC.
+# Record local preprocessing overrides only in a private configuration.
+preprocessed_subject_roots: {}
+
+# Optional prespecified sensitivity analyses; each value is a list of BIDS labels.
+# The same group mask is retained in voxel-wise sensitivity analyses.
+secondary_exclusions: {}
